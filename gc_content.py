@@ -34,11 +34,12 @@ def gc_content(seq):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv)!=2:
         print(__doc__)
         sys.exit(1)
-    for name, seq in read_fasta(sys.argv[1]):
-        print(f"{name}\tLength = {len(seq)}\tGC = {100*gc_content(seq):.1f}%")
+    for name,seq in read_fasta(sys.argv[1]):
+        at=sum(b in "AT" for b in seq)/max(1,sum(b in "ACGT" for b in seq))
+        print(f"{name}\tLength = {len(seq)}\tGC = {100*gc_content(seq):.1f}%\tAT = {100*at:.1f}%")
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
